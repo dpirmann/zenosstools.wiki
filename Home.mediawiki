@@ -118,6 +118,18 @@ If "newcollector" == "list", show the available collectors.
 
 API Methods used: DeviceRouter getCollectors, setCollector
 
+= json_set_deviceclass =
+
+Change a host's device class.
+
+Usage: json_set_deviceclass newdeviceclass hostname [...]
+
+Examples: json_set_deviceclass /Server/Windows TESTSERVER1 TESTSERVER2
+
+json_set_deviceclass list
+
+API Methods used: DeviceRouter getDeviceClasses, moveDevices
+
 = json_set_groupsystem =
 
 Add a Group or a System to a Zenoss device.
