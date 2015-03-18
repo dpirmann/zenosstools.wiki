@@ -88,6 +88,30 @@ Usage: json_get_osprocess processclass
 
 Example: json_get_osprocess mysqld
 
+= json_list_events =
+
+Lists events from the zenoss event console.
+Usage: json_list_events ...
+Arguments =
+* state=[new,acknowledged,suppressed,closed,cleared,aged] (default=new)
+* fields=[any available field] (default=a useful selection)
+* sev=[5,4,3,2,1] (default=4)(minimum severity to print)
+* prodState=[device prodstate] (default=Pre-Production)
+* evclass=[some event class, e.g. /Status/Ping] (default=no filter)
+* deviceclass=[some device class] (default=no filter)
+* host=[a hostname] (default=no filter)
+* group=[a device group] (default=no filter)
+* system=[a device system] (default=no filter)
+* help (this help)
+* listfields (list available event fields)
+* printjson=(yes|no) (default=no)
+
+Example:
+
+json_list_events deviceclass=/Server/Windows fields=/dedupid,/summary sev=5
+
+API Methods used: EventsRouter query
+
 = json_manipulate_event =
 
 Manipulate (close, reopen, etc) an existing event in the Zenoss event console.
