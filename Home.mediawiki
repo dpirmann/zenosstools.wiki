@@ -21,98 +21,140 @@ perl pzenoss_api "device_router" "DeviceRouter" "getProductionStates" "{}"
 = json_add_host = 
 
 Add a host to the Zenoss database. 
+
 Usage: json_add_host hostname managedIP hostclass
+
 Example: json_add_host TESTSERVER 10.1.1.2 /Server/Windows
+
 API Methods used: DeviceRouter addDevice, getDevices
 
 = json_compare_sysnames =
 
 This script compares the Zenoss "name" and "id" fields to the "snmpSysName" field and notifies you of any discrepancy. It comes in handy if a server's name is changed and keeps the same IP address, and your server team doesn't notify you.
+
 API Methods used: DeviceRouter getDevices
 
 = json_del_groupsystem =
 
 Remove a Group or a System from a Zenoss device.
+
 Usage: json_del_groupsystem {group|system}=name hostname [...]
+
 Example: json_del_groupsystem system=/TestSystem TESTSERVER1 TESTSERVER2
+
 If "name" == "list", print all the available groups/systems. It's ok if the host is not actually in the group/system requested.
+
 API Methods used: DeviceRouter removeDevice, getGroups, getSystems
+
 See also: json_set_groupsystem
 
 = json_get_host_filesystems =
 
 Given a list of HOSTNAMES (or IP), list out the filesystems modeled on the devices. 
+
 Usage: json_get_host_filesystems [-c] hostname [...]
+
 Option -c prints output in a CSV format, otherwise pretty-printed.
 
 = json_get_host_interfaces =
 
 Given a list of HOSTNAMES (or IP), list out the interfaces w/ IP addresses modeled on the devices. 
+
 Usage: json_get_host_interfaces [-c] hostname [...]
+
 Option -c prints output in a CSV format, otherwise pretty-printed.
 
 = json_get_host_osprocess =
 
 Given a list of HOSTNAMES (or IP), list out the OS Processes modeled on the devices. 
+
 Usage: json_get_host_osprocess [-c] hostname [...]
+
 Option -c prints output in a CSV format, otherwise pretty-printed.
 
 = json_get_info =
 
 Given a HOSTNAME (or IP) of a Zenoss device, print out some info about it. Optionally supply a key name and retrieve that single value.
+
 Usage: json_get_info hostname [optional key]
+
 Example: json_get_info TESTSERVER /snmpSysName
 
 = json_get_osprocess =
 
 Given a OS Process class, list out matching hosts and OS processes.
+
 Usage: json_get_osprocess processclass
+
 Example: json_get_osprocess mysqld
 
 = json_manipulate_event =
 
 Manipulate (close, reopen, etc) an existing event in the Zenoss event console.
+
 Usage: json_manipulate_event task event_id
+
 Example: json_manipulate_event close aaaaaa-bbbbbb-ccccccccccc
+
 Tasks can be: 'close', 'reopen', 'acknowledge', 'unacknowledge', 'detail'
+
 API Methods used: EventsRouter 'close', 'reopen', 'acknowledge', 'unacknowledge', 'detail'
 
 = json_rename_host =
 
 Given an ipaddress or hostname, that matches exactly a single device in Zenoss, and a new hostname, rename the device to match the new hostname.
+
 Usage: json_rename_host 10.1.1.1 NEWNAME
+
 API Methods used: URL API "renameDevice"
 
 = json_set_collector =
 
 Update the Zenoss Remote Collector for an existing host.
-Usage: json_set_collector newcollector.foo.com hostname [...]
+
+Usage: json_set_collector newcollector hostname [...]
+
 If "newcollector" == "list", show the available collectors.
+
 API Methods used: DeviceRouter getCollectors, setCollector
 
 = json_set_groupsystem =
 
 Add a Group or a System to a Zenoss device.
+
 Usage: json_set_groupsystem {group|system}=name hostname [...]
+
 Example: json_set_groupsystem system=/TestSystem TESTSERVER1 TESTSERVER2
+
 If "name" == "list", print all the available groups/systems.
+
 API Methods used: DeviceRouter moveDevice, getGroups, getSystems
+
 See also: json_del_groupsystem
 
 = json_set_manageip =
 
 Update the managed IP of an existing host.
+
 Usage: json_set_manageip hostname newip
+
 API Methods used: DeviceRouter resetIp
 
 = json_set_prodstate =
 
 Change a host's prod state or priority in Zenoss.
+
 Usage: json_set_prodstate  [prodstate|priority]=value hostname [...]
+
 If "value" == "list", show available values for prodstate or priority.
+
 Example: json-set_prodstate prodstate=Maintenance TESTSERVER1 TESTSERVER2
-Note: to see existing prodstates and priorities, use json_get_info\n";
+
+Note: to see existing prodstates and priorities, use json_get_info:
+
 json_get_info hostname /priorityLabel
+
 json_get_info hostname /productionStateLabel
+
 API Methods used: DeviceRouter getProductionStates, getPriorities, setInfo
 
