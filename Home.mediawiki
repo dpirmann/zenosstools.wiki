@@ -18,6 +18,16 @@ Examples:
 
 perl pzenoss_api "device_router" "DeviceRouter" "getProductionStates" "{}"
 
+= json_add_event =
+
+Add an event to the Zenoss Event Console.
+
+Usage: json_add_event -s summary [-d device -c component -v severity -e evclass -k evkey]
+
+Summary is required, the rest are optional. Evclass is something like /Status/Ping. Severity is numeric, e.g. 5, 4, 3, 2 (critical, error, warning, info). Defaults: Severity=2, Evclass=/Unknown
+
+API Methods Used: EventsRouter add_event
+
 = json_add_host = 
 
 Add a host to the Zenoss database. 
@@ -141,6 +151,18 @@ Usage: json_set_collector newcollector hostname [...]
 If "newcollector" == "list", show the available collectors.
 
 API Methods used: DeviceRouter getCollectors, setCollector
+
+= json_set_cprop =
+
+Set a cprop on an object. Right now the cprop must be type string. Create the cprops using the GUI before attempting to set them here. 
+
+Usage: json_set_cprop host-or-ip cprop:type value
+
+Example: json_set_cprop 10.0.0.1 cWindowsDomainName:string WINDOMAIN
+
+Hostname or ip must match exactly a device in Zenoss.
+
+API Methods used: URL GET deviceCustomEdit/saveCustProperties
 
 = json_set_deviceclass =
 
