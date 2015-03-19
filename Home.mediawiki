@@ -24,7 +24,7 @@ zapi_toolkit.pl includes a bunch of subroutines useful for interacting with the 
 
 Add an event to the Zenoss Event Console.
 
-Usage: json_add_event -s summary [-d device -c component -v severity -e evclass -k evkey]
+Usage: json_add_event -s summary -d device -c component -v severity -e evclass -k evkey
 
 Summary is required, the rest are optional. Evclass is something like /Status/Ping. Severity is numeric, e.g. 5, 4, 3, 2 (critical, error, warning, info). Defaults: Severity=2, Evclass=/Unknown
 
