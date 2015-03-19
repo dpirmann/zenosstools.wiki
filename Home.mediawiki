@@ -12,7 +12,7 @@ Syntax: pzenoss_api "endpoint" "action" "method" "data"
 
 Examples:
 
-perl pzenoss_api "device_router" "DeviceRouter" "getProductionStates" "{}"
+perl pzenoss_api device_router DeviceRouter getProductionStates" '{}'
 
 See [http://wiki.zenoss.org/Working_with_the_JSON_API] for more examples.
 
